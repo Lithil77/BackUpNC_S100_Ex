@@ -1,0 +1,21 @@
+FROM node:21-alpine
+
+WORKDIR /app
+
+# Copy package.json and package-lock.json to install dependencies
+COPY package*.json ./
+
+# Install the dependencies (including http-server globally)
+RUN npm install && npm install -g http-server
+
+# Copy the remaining application code
+COPY . .
+
+# Run the build command to generate the `dist` folder
+RUN npm run build
+
+# Expose the port you want to use for serving (3002 here)
+EXPOSE 3002
+
+# Use http-server to serve the `dist` folder
+CMD ["http-server", "dist", "-p", "3002"]
